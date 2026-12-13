@@ -6,7 +6,11 @@ def main() -> None:
     lst: list[str] = ['Alice', 'bob', 'Charlie', 'dylan',
                       'Emma', 'Gregory', 'john', 'kevin', 'Liam']
     lst_capitalize: list[str] = [name.capitalize() for name in lst]
-    lst_init_capitalize: list[str] = [name for name in lst if name == name.capitalize()]
+    lst_init_capitalize: list[str] = [
+        name
+        for name in lst
+        if name == name.capitalize()
+    ]
     print(f"Initial list of players: {lst}")
     print(f"New list with all names capitalized: {lst_capitalize}")
     print(f"New list of capitalized names only: {lst_init_capitalize}\n")
@@ -17,7 +21,8 @@ def main() -> None:
     dictio_hight: dict[str, int] = {
         name: dictio[name]
         for name in dictio.keys()
-        if sum(dictio[name] < dictio[name_second] for name_second in dictio.keys()) < 5
+        if sum(dictio[name] < dictio[name_second]
+               for name_second in dictio.keys()) < 5
     }
     print(f"High scores: {dictio_hight}")
 
