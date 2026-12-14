@@ -25,6 +25,9 @@ def parsing() -> dict[str, int]:
 def main() -> None:
     print("=== Inventory System Analysis ===\n")
 
+    if (len(sys.argv) < 2):
+        print(f"Bag is empty...")
+        return
     inv: dict[str, int] = parsing()
     print(f"Got inventory: {inv}")
     print(f"Item list: {inv.keys()}")
@@ -34,7 +37,7 @@ def main() -> None:
         print(f"Item {item} represents "
               f"{round((inv[item]/sum(inv.values()) * 100), 1)}%")
 
-    best: str = ""
+    best: str = None
     first: bool = True
     for keys in inv.keys():
         if first or inv[keys] > inv[best]:
@@ -42,7 +45,7 @@ def main() -> None:
             first = False
     print(f"Item most abundant: {best} with quantity {inv[best]}")
 
-    best = ""
+    best = None
     first = True
     for keys in inv.keys():
         if first or inv[keys] < inv[best]:
