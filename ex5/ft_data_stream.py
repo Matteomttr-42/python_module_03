@@ -18,9 +18,7 @@ def gen_event() -> Generator[tuple[str, str], None, None]:
 def consume_event(
     items: list[tuple[str, str]]
 ) -> Generator[tuple[str, str], None, None]:
-    while True:
-        if len(items) == 0:
-            break
+    for i in range(len(items)):
         index: int = random.randint(0, len(items) - 1)
         yield items.pop(index)
 
